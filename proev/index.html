@@ -331,11 +331,12 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(-
   // Timeprisen skal udfyldes, for den bruges paa arbejdet i hvert tilbud.
   // "550 kr.", "550,-" og "550,00" godtages alle.
   $("timepris").value = svar.timepris || "";
+  $("timepris").addEventListener("input", function () { $("timepris-fejl").hidden = true; });
   $("timepris-videre").onclick = function () {
     var t = $("timepris").value.trim();
     var tal = Number(t.replace(/kr\.?|,-|\s/gi, "").replace(",", "."));
     if (!t || !isFinite(tal) || tal <= 0 || tal > 10000) {
-      $("timepris-fejl").textContent = t ? "Skriv timeprisen som et beløb i kroner, fx 550." : "Skriv din timepris, fx 550.";
+      $("timepris-fejl").textContent = t ? "Skriv timeprisen som et beløb i kroner, fx 550." : "Du skal udfylde din timepris for at gå videre, fx 550.";
       $("timepris-fejl").hidden = false;
       return;
     }
