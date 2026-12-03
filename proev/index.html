@@ -111,6 +111,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(-
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
 .chips .valg{min-height:46px;padding:0 16px;border-radius:23px;font-size:16px}
 .chips .valg:last-child:not([aria-pressed=true]){border-style:dashed;color:var(--birk)}
+#timepris::placeholder{color:#a8a297;font-weight:400;opacity:1}
 </style>
 </head>
 <body>
@@ -172,21 +173,18 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(-
   <section class="trin" data-trin="4">
     <p class="mini">Din timepris</p>
     <h2>Hvad er din timepris?</h2>
-    <p class="lead">Den bruges på arbejdet i dine tilbud. Du kan altid rette den.</p>
+    <p class="lead">Så regner TeleMakker prisen på dit arbejde rigtigt. Du kan altid ændre den.</p>
     <div class="felt">
       <label for="timepris">Timepris uden moms</label>
       <div class="med-enhed">
-        <input type="text" id="timepris" inputmode="decimal" autocomplete="off" maxlength="9">
+        <input type="text" id="timepris" inputmode="decimal" autocomplete="off" maxlength="12" placeholder="fx 550">
         <span>kr. i timen</span>
       </div>
     </div>
     <p class="fejl" id="timepris-fejl" hidden></p>
     <div class="bund">
       <button class="knap" type="button" id="timepris-videre">Videre</button>
-      <div class="raekke">
-        <button class="tilbage" type="button" data-tilbage>Tilbage</button>
-        <button class="tilbage" type="button" id="timepris-over">Spring over</button>
-      </div>
+      <button class="tilbage" type="button" data-tilbage>Tilbage</button>
     </div>
   </section>
 
@@ -330,13 +328,14 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(-
     tegnProgram();
   }).catch(function () {});
 
-  // Timeprisen er hans egen. Tom er et svar: siden spoerger igen paa tilbuddet.
+  // Timeprisen skal udfyldes, for den bruges paa arbejdet i hvert tilbud.
+  // "550 kr.", "550,-" og "550,00" godtages alle.
   $("timepris").value = svar.timepris || "";
   $("timepris-videre").onclick = function () {
     var t = $("timepris").value.trim();
-    var tal = Number(t.replace(/\s/g, "").replace(",", "."));
-    if (t && (!isFinite(tal) || tal <= 0 || tal > 10000)) {
-      $("timepris-fejl").textContent = "Skriv timeprisen som et beløb i kroner, fx 550.";
+    var tal = Number(t.replace(/kr\.?|,-|\s/gi, "").replace(",", "."));
+    if (!t || !isFinite(tal) || tal <= 0 || tal > 10000) {
+      $("timepris-fejl").textContent = t ? "Skriv timeprisen som et beløb i kroner, fx 550." : "Skriv din timepris, fx 550.";
       $("timepris-fejl").hidden = false;
       return;
     }
@@ -345,7 +344,6 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(-
     gem();
     videre();
   };
-  $("timepris-over").onclick = function () { svar.timepris = ""; gem(); $("timepris").value = ""; videre(); };
 
   ["firma", "navn", "telefon", "email"].forEach(function (id) {
     $(id).value = svar[id] || "";
