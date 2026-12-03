@@ -111,7 +111,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(-
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
 .chips .valg{min-height:46px;padding:0 16px;border-radius:23px;font-size:16px}
 .chips .valg:last-child:not([aria-pressed=true]){border-style:dashed;color:var(--birk)}
-#timepris::placeholder{color:#a8a297;font-weight:400;opacity:1}
+input::placeholder{color:#a8a297;font-weight:400;opacity:1}
 </style>
 </head>
 <body>
@@ -200,28 +200,29 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(-
 
   <section class="trin" data-trin="6">
     <p class="mini">Din konto</p>
-    <h2>Så mangler vi kun dit firma.</h2>
+    <h2>Sidste trin: lidt om dig.</h2>
+    <p class="lead">Vi sender dig en mail, så du kan logge ind.</p>
     <form id="form" novalidate>
       <div class="felt"><label for="firma">Firmanavn</label>
-        <input type="text" id="firma" name="firma" autocomplete="organization" maxlength="160" required></div>
+        <input type="text" id="firma" name="firma" autocomplete="organization" maxlength="160" required placeholder="fx Hansens Tømrer ApS"></div>
       <div class="felt"><label for="navn">Dit navn</label>
-        <input type="text" id="navn" name="navn" autocomplete="name" maxlength="120" required></div>
+        <input type="text" id="navn" name="navn" autocomplete="name" maxlength="120" required placeholder="fx Lars Hansen"></div>
       <div class="felt"><label for="telefon">Dit telefonnummer</label>
-        <input type="tel" id="telefon" name="telefon" autocomplete="tel" inputmode="tel" maxlength="40" required></div>
+        <input type="tel" id="telefon" name="telefon" autocomplete="tel" inputmode="tel" maxlength="40" required placeholder="fx 20 30 40 50"></div>
       <div class="felt"><label for="email">Din mail</label>
-        <input type="email" id="email" name="email" autocomplete="email" inputmode="email" maxlength="200" required></div>
+        <input type="email" id="email" name="email" autocomplete="email" inputmode="email" maxlength="200" required placeholder="fx lars@hansenstoemrer.dk"></div>
       <div class="lokkefelt" aria-hidden="true"><label for="hjemmeside">Lad dette felt stå tomt</label>
         <input type="text" id="hjemmeside" name="hjemmeside" tabindex="-1" autocomplete="off"></div>
       <label class="flueben">
         <input type="checkbox" id="accept">
-        <span>Jeg opretter kontoen for min virksomhed og accepterer
-          <a href="/juridisk/handelsbetingelser/" target="_blank" rel="noopener">handelsbetingelserne</a> og
+        <span>Jeg accepterer
+          <a href="/juridisk/handelsbetingelser/" target="_blank" rel="noopener">betingelserne</a> og
           <a href="/juridisk/databehandleraftale/" target="_blank" rel="noopener">databehandleraftalen</a>.</span>
       </label>
       <p class="fejl" id="form-fejl" hidden></p>
       <button class="knap" type="submit" id="opret">Opret min konto</button>
-      <p class="lille">Intet kort. Det koster ikke noget.
-        Se, <a href="/juridisk/privatlivspolitik/" target="_blank" rel="noopener">hvad vi gør med dine oplysninger</a>.</p>
+      <p class="lille">Gratis. Intet betalingskort.
+        <a href="/juridisk/privatlivspolitik/" target="_blank" rel="noopener">Sådan passer vi på dine oplysninger</a>.</p>
     </form>
     <div class="bund">
       <button class="tilbage" type="button" data-tilbage>Tilbage</button>
