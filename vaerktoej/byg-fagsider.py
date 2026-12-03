@@ -221,6 +221,7 @@ p{{margin:0 0 14px}}
 .baand{{max-width:1120px;margin:0 auto;padding:0 24px}}
 .knap{{display:inline-block;padding:13px 22px;border-radius:3px;font-weight:600;text-decoration:none;border:1.5px solid transparent;font-size:16px}}
 .knap.lys{{background:#fff;color:var(--blaek)}}
+.knap.birk{{background:var(--birk);color:var(--blaek)}}
 .knap.hul{{border-color:rgba(255,255,255,.45);color:#fff}}
 .knap.moerk{{background:var(--antracit);color:#fff}}
 header{{background:var(--antracit);border-bottom:1px solid rgba(255,255,255,.08);position:sticky;top:0;z-index:20}}
@@ -312,7 +313,7 @@ footer .fod-adresse{{display:block;border-top:1px solid rgba(255,255,255,.1);mar
       <a href="/priser/">Priser</a>
       <a href="#spoergsmaal">Spørgsmål</a>
       <a class="nav-logind" href="https://app.telemakker.dk">Log ind</a>
-      <a href="/#kontakt" class="knap lys">Bliv ringet op</a>
+      <a href="/proev/" class="knap birk">Prøv gratis</a>
     </nav>
   </div>
 </header>
@@ -325,7 +326,7 @@ footer .fod-adresse{{display:block;border-top:1px solid rgba(255,255,255,.1);mar
     <h1><span class="emne">Tilbudsstyring til {flertal}</span>{sit}</h1>
     <p class="under">Du snakker med kunden, som du plejer. Når du lægger på, ligger tilbuddet klar med arbejdet, materialerne og dine egne priser. Så er aftenen din igen.</p>
     <div class="knapper">
-      <a class="knap lys" href="/#kontakt">Bliv ringet op</a>
+      <a class="knap birk" href="/proev/">Prøv gratis</a>
       <a class="knap hul" href="#tilbud">Se et tilbud</a>
     </div>
   </div>
@@ -391,10 +392,10 @@ footer .fod-adresse{{display:block;border-top:1px solid rgba(255,255,255,.1);mar
   <div class="baand">
     <div class="boks">
       <div>
-        <h2>Er du {ental}? Vi ringer til dig</h2>
-        <p>Skriv dit nummer, så ringer vi og viser det på en af dine egne samtaler. Det tager et kvarter, og du skal ikke skrive under på noget.</p>
+        <h2>Er du {ental}? Prøv det gratis</h2>
+        <p>Se et færdigt tilbud på din egen opgave. Det koster ikke noget, og du skal ikke bruge betalingskort.</p>
       </div>
-      <a class="knap lys" href="/#kontakt">Bliv ringet op</a>
+      <a class="knap birk" href="/proev/">Prøv gratis</a>
     </div>
     <p class="andre"><b>Andre fag:</b>{andre_fag}<a href="/">Alle håndværkere</a></p>
   </div>
