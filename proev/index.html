@@ -110,7 +110,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(-
 .stort-sider img{display:block;width:100%;height:auto;background:var(--papir);border-radius:3px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
 .chips .valg{min-height:46px;padding:0 16px;border-radius:23px;font-size:16px}
-.chips .valg:last-child:not([aria-pressed=true]){border-style:dashed;color:var(--birk)}
+#fag .valg:last-child:not([aria-pressed=true]){border-style:dashed;color:var(--birk)}
 input::placeholder{color:#a8a297;font-weight:400;opacity:1}
 .knap2{display:block;width:100%;min-height:50px;background:none;color:var(--birk);border:1px solid var(--birk);border-radius:3px;font:inherit;font-weight:700;cursor:pointer}
 .knap2:disabled{opacity:.5;cursor:default}
@@ -197,6 +197,7 @@ input::placeholder{color:#a8a297;font-weight:400;opacity:1}
     <p class="lead">Se dit tilbud i det program, du allerede bruger. <span data-tryk>Tryk</span> på dit program.</p>
     <div class="chips" id="program"></div>
     <div class="bund">
+      <button class="knap" type="button" id="program-over">Spring over</button>
       <button class="tilbage" type="button" data-tilbage>Tilbage</button>
     </div>
   </section>
@@ -331,9 +332,10 @@ input::placeholder{color:#a8a297;font-weight:400;opacity:1}
   tegnValg($("fag"), FAG, "fag", videre);
 
   function tegnProgram() {
-    tegnValg($("program"), PROGRAM.concat([["ingen","Ikke noget endnu",true],["","Spring over",true]]), "program", videre);
+    tegnValg($("program"), PROGRAM.concat([["ingen","Ikke noget endnu",true]]), "program", videre);
   }
   tegnProgram();
+  $("program-over").onclick = function () { svar.program = ""; gem(); tegnProgram(); videre(); };
   fetch(API + "/api/proeve").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
     if (!d || !d.programmer) return;
     PROGRAM = PROGRAM.map(function (p) { return [p[0], p[1], Boolean(d.programmer[p[0]])]; });
