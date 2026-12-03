@@ -190,9 +190,9 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(-
 
   <section class="trin" data-trin="5">
     <p class="mini">Dit program</p>
-    <h2>Hvor skal tilbuddet hen bagefter?</h2>
-    <p class="lead">Vælg det, du bruger. Inde i din konto får du en kort guide til at koble det på, så du kan prøve hele vejen.</p>
-    <div class="gitter" id="program"></div>
+    <h2>Hvilket regnskabsprogram bruger du?</h2>
+    <p class="lead">Så kan du se, hvordan tilbuddet ender i dit program. <span data-tryk>Tryk</span> på det, du bruger.</p>
+    <div class="chips" id="program"></div>
     <div class="bund">
       <button class="tilbage" type="button" data-tilbage>Tilbage</button>
     </div>
@@ -257,7 +257,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(-
   // Hvad der kan kobles paa, spoerges platformen om, saa siden aldrig lover
   // en forbindelse, der ikke er aaben. Svarer den ikke, gaelder det her.
   var PROGRAM = [["economic","e-conomic",true],["dinero","Dinero",true],["eregnskab","e-Regnskab",true],
-    ["apacta","Apacta",true],["minuba","Minuba",false],["ordrestyring","Ordrestyring.dk",false]];
+    ["apacta","Apacta",true]];
 
   var svar = {};
   try { svar = JSON.parse(sessionStorage.getItem("tm-proev") || "{}"); } catch (e) {}
@@ -319,7 +319,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(-
   tegnValg($("fag"), FAG, "fag", videre);
 
   function tegnProgram() {
-    tegnValg($("program"), PROGRAM.concat([["grossist","Min grossist",true],["ingen","Ikke noget endnu",true,true]]), "program", videre);
+    tegnValg($("program"), PROGRAM.concat([["ingen","Ikke noget endnu",true],["","Spring over",true]]), "program", videre);
   }
   tegnProgram();
   fetch(API + "/api/proeve").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
