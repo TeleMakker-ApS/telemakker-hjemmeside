@@ -112,6 +112,9 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(-
 .chips .valg{min-height:46px;padding:0 16px;border-radius:23px;font-size:16px}
 .chips .valg:last-child:not([aria-pressed=true]){border-style:dashed;color:var(--birk)}
 input::placeholder{color:#a8a297;font-weight:400;opacity:1}
+.knap2{display:block;width:100%;min-height:50px;background:none;color:var(--birk);border:1px solid var(--birk);border-radius:3px;font:inherit;font-weight:700;cursor:pointer}
+.knap2:disabled{opacity:.5;cursor:default}
+.punkter b span{color:inherit;font-size:inherit}
 </style>
 </head>
 <body>
@@ -230,13 +233,21 @@ input::placeholder{color:#a8a297;font-weight:400;opacity:1}
   </section>
 
   <section class="trin" data-trin="7">
-    <p class="mini">Sidste skridt</p>
+    <p class="mini">Næsten færdig</p>
     <h2>Tjek din mail.</h2>
-    <p class="lead">Vi har sendt et link til <b id="sendt-til"></b>. <span data-tryk>Tryk</span> på det inden for 24 timer, og vælg en kode.</p>
-    <button class="knap" type="button" id="gensend">Gensend link</button>
-    <p class="lille" id="gensend-svar" role="status" hidden></p>
-    <p class="daempet" style="margin:22px 0 6px">Ingen mail? Kig i uønsket post, eller ring:</p>
+    <p class="lead">Vi har sendt en mail til <b id="sendt-til"></b>.</p>
+    <ol class="punkter">
+      <li><b>Åbn mailen fra TeleMakker</b></li>
+      <li><b><span data-tryk>Tryk</span> på linket i mailen</b><span>Linket virker i 24 timer.</span></li>
+      <li><b>Vælg en kode</b><span>Så er du logget ind.</span></li>
+    </ol>
+    <p class="daempet" style="margin:6px 0 6px">Ingen mail efter et par minutter? Kig i spam, eller ring til os:</p>
     <a class="tlf" href="tel:+4570180303">70 18 03 03</a>
+    <div class="bund">
+      <button class="knap2" type="button" id="gensend">Send mailen igen</button>
+      <p class="lille" id="gensend-svar" role="status" hidden></p>
+      <button class="tilbage" type="button" id="ret-mail">Forkert mail? Ret den her</button>
+    </div>
   </section>
 
 </main>
@@ -395,6 +406,16 @@ input::placeholder{color:#a8a297;font-weight:400;opacity:1}
     });
   });
 
+  // Forkert mail: tilbage til formularen med det, han skrev, saa han kan rette den.
+  $("ret-mail").onclick = function () {
+    svar.sendt = "";
+    gem();
+    $("gensend-svar").hidden = true;
+    vis(6, true);
+    $("email").focus();
+    $("email").select();
+  };
+
   // Det nye link slaar det gamle ihjel, saa knappen hviler et halvt minut:
   // ellers trykker han igen, mens mailen er paa vej, og aabner et doedt link.
   $("gensend").onclick = function () {
@@ -416,7 +437,7 @@ input::placeholder{color:#a8a297;font-weight:400;opacity:1}
       ud.textContent = f.message || "Det gik ikke igennem. Prøv igen, eller ring til os på 70 18 03 03.";
     }).finally(function () {
       ud.hidden = false;
-      knap.textContent = "Gensend link";
+      knap.textContent = "Send mailen igen";
       setTimeout(function () { knap.disabled = false; }, 30000);
     });
   };
