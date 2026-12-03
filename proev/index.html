@@ -108,6 +108,9 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(-
 .stort-top button{min-height:44px;padding:0 18px;background:var(--birk);color:var(--antracit-moerk);border:0;border-radius:3px;font:inherit;font-weight:700;cursor:pointer}
 .stort-sider{max-width:900px;margin:0 auto;padding:12px;display:flex;flex-direction:column;gap:12px}
 .stort-sider img{display:block;width:100%;height:auto;background:var(--papir);border-radius:3px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.chips .valg{min-height:46px;padding:0 16px;border-radius:23px;font-size:16px}
+.chips .valg:last-child:not([aria-pressed=true]){border-style:dashed;color:var(--birk)}
 </style>
 </head>
 <body>
@@ -159,8 +162,8 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(-
   <section class="trin" data-trin="3">
     <p class="mini">Dit fag</p>
     <h2>Hvad er dit fag?</h2>
-    <p class="lead">Så får du en opgave fra dit eget fag at prøve med.</p>
-    <div class="gitter" id="fag"></div>
+    <p class="lead">Tryk på dit fag. Så går du videre.</p>
+    <div class="chips" id="fag"></div>
     <div class="bund">
       <button class="tilbage" type="button" data-tilbage>Tilbage</button>
     </div>
