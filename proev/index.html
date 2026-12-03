@@ -89,6 +89,25 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(-
 .lille a{color:var(--lys)}
 .tlf{display:block;font-weight:700;font-size:21px;color:var(--birk);text-decoration:none;margin:2px 0}
 @media(min-width:700px){main{padding-top:44px}h1{font-size:44px}h2{font-size:34px}}
+.trinlabel{color:var(--birk);font-weight:700;font-size:13px;letter-spacing:.09em;text-transform:uppercase;margin:0 0 8px}
+.boble{background:var(--antracit-lys);border:1px solid var(--streg);border-radius:14px 14px 14px 3px;padding:14px 16px;margin:0 0 8px;font-size:16px;line-height:1.5}
+.pil{text-align:center;color:var(--birk);font-size:26px;margin:4px 0 6px;font-weight:700}
+.zoom{display:block;width:100%;padding:0;margin:0 0 12px;border:0;background:none;cursor:zoom-in;position:relative;text-align:left;font:inherit}
+.klip{display:block;position:relative;max-height:330px;overflow:hidden;border-radius:3px 3px 0 0;background:var(--papir)}
+.klip img{display:block;width:100%;height:auto}
+.klip::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(rgba(255,253,249,0),var(--papir))}
+.prisbjaelke{display:flex;justify-content:space-between;align-items:baseline;gap:10px;background:var(--sand);color:#1b1e21;padding:14px 16px;border-radius:0 0 3px 3px}
+.prisbjaelke b{font-size:22px;white-space:nowrap}
+.zoom-maerke{position:absolute;bottom:76px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--antracit);color:var(--lys);font-size:14px;font-weight:600;padding:7px 11px 7px 32px;border-radius:20px;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.zoom-maerke::before{content:"";position:absolute;left:12px;top:50%;width:10px;height:10px;margin-top:-7px;border:2px solid var(--birk);border-radius:50%}
+.zoom-maerke::after{content:"";position:absolute;left:23px;top:50%;width:6px;height:2px;margin-top:5px;background:var(--birk);transform:rotate(45deg)}
+.zoom:hover .zoom-maerke,.zoom:focus-visible .zoom-maerke{background:var(--birk);color:var(--antracit-moerk)}
+.stort{border:0;padding:0;margin:0;width:100%;max-width:100%;height:100%;max-height:100%;background:var(--antracit-moerk);color:var(--lys)}
+.stort::backdrop{background:rgba(0,0,0,.7)}
+.stort-top{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:var(--antracit);border-bottom:1px solid var(--streg)}
+.stort-top button{min-height:44px;padding:0 18px;background:var(--birk);color:var(--antracit-moerk);border:0;border-radius:3px;font:inherit;font-weight:700;cursor:pointer}
+.stort-sider{max-width:900px;margin:0 auto;padding:12px;display:flex;flex-direction:column;gap:12px}
+.stort-sider img{display:block;width:100%;height:auto;background:var(--papir);border-radius:3px}
 </style>
 </head>
 <body>
@@ -118,11 +137,19 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(-
   </section>
 
   <section class="trin" data-trin="2">
-    <p class="mini">Eksempel</p>
-    <h2>Et færdigt tilbud på en ny terrasse.</h2>
-    <img class="papir" id="eksempel" src="/billeder/tilbud-1.png" width="1190" height="1684"
-         alt="Tilbud på et nyt terrassedæk, med beskrivelse, arbejde og materialer linje for linje.">
-    <p class="daempet">Navne er eksempler. Dine materialer regnes af eksempelpriser, til du har lagt dine egne ind.</p>
+    <p class="mini">Sådan virker det</p>
+    <h2>Du siger det. TeleMakker skriver det.</h2>
+    <p class="trinlabel">1 · Det du siger</p>
+    <div class="boble">"Anders vil have nyt terrassedæk, ca. 24 m². Det gamle skal rives op og køres væk. Lærk, skjulte skruer, og trappen skal have tre trin."</div>
+    <div class="pil" aria-hidden="true">↓</div>
+    <p class="trinlabel">2 · Det kunden får</p>
+    <button class="zoom" type="button" id="aabn-tilbud" aria-label="Se hele tilbuddet i stor størrelse">
+      <span class="klip"><img id="eksempel" src="/billeder/tilbud-1.png" width="1190" height="1684"
+           alt="Tilbud på et nyt terrassedæk, med beskrivelse, arbejde og materialer linje for linje."></span>
+      <span class="prisbjaelke"><span>Samlet pris inkl. moms</span><b>40.158,88 kr.</b></span>
+      <span class="zoom-maerke">Tryk for at se det stort</span>
+    </button>
+    <p class="daempet">Navne og priser er kun et eksempel.</p>
     <div class="bund">
       <button class="knap" type="button" data-videre>Videre</button>
       <button class="tilbage" type="button" data-tilbage>Tilbage</button>
@@ -398,6 +425,25 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(-
   else if (start >= SIDSTE) start = 1;
   history.replaceState({ trin: start }, "", start > 1 ? "#" + start : location.pathname);
   vis(start, false);
+})();
+</script>
+<dialog class="stort" id="stort-tilbud" aria-label="Eksempel på tilbud">
+  <div class="stort-top"><span>Eksempel · 2 sider</span><button type="button" id="luk-tilbud">Luk</button></div>
+  <div class="stort-sider">
+    <img src="/billeder/tilbud-1.png" width="1190" height="1684" loading="lazy" alt="Tilbud side 1: beskrivelse, arbejde og materialer.">
+    <img src="/billeder/tilbud-2.png" width="1190" height="1684" loading="lazy" alt="Tilbud side 2: samlet pris, tidsplan, særlige ønsker og forbehold.">
+  </div>
+</dialog>
+
+<script>
+(function () {
+  var d = document.getElementById("stort-tilbud");
+  document.getElementById("aabn-tilbud").addEventListener("click", function () {
+    if (d.showModal) d.showModal(); else d.setAttribute("open", "");
+    d.scrollTop = 0;
+  });
+  document.getElementById("luk-tilbud").addEventListener("click", function () { d.close ? d.close() : d.removeAttribute("open"); });
+  d.addEventListener("click", function (e) { if (e.target === d) d.close(); });
 })();
 </script>
 </body>
