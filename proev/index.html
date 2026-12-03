@@ -130,7 +130,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(-
     <ol class="punkter">
       <li><b>Fortæl om opgaven</b><span>Dikter eller skriv opgaven.</span></li>
       <li><b>TeleMakker skriver tilbuddet</b><span>Med tekst, timer, materialer og pris. Du skal ikke regne noget ud selv.</span></li>
-      <li><b>Du kigger det igennem og sender</b><span>Ret det, du vil. Kunden får det først, når du trykker send.</span></li>
+      <li><b>Du kigger det igennem og sender</b><span>Ret det, du vil. Kunden får det først, når du <span data-tryk>trykker</span> send.</span></li>
     </ol>
     <p class="lofter">10 gratis tilbud. Intet betalingskort. Det koster aldrig noget.</p>
     <div class="bund">
@@ -150,7 +150,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(-
       <span class="klip"><img id="eksempel" src="/billeder/tilbud-1.png" width="1190" height="1684"
            alt="Tilbud på et nyt terrassedæk, med beskrivelse, arbejde og materialer linje for linje."></span>
       <span class="prisbjaelke"><span>Samlet pris inkl. moms</span><b>40.158,88 kr.</b></span>
-      <span class="zoom-maerke">Tryk for at se det stort</span>
+      <span class="zoom-maerke"><span data-tryk>Tryk</span> for at se det stort</span>
     </button>
     <p class="daempet">Navne og priser er kun et eksempel.</p>
     <div class="bund">
@@ -162,7 +162,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(-
   <section class="trin" data-trin="3">
     <p class="mini">Dit fag</p>
     <h2>Hvad er dit fag?</h2>
-    <p class="lead">Tryk på dit fag. Så går du videre.</p>
+    <p class="lead"><span data-tryk>Tryk</span> på dit fag. Så går du videre.</p>
     <div class="chips" id="fag"></div>
     <div class="bund">
       <button class="tilbage" type="button" data-tilbage>Tilbage</button>
@@ -233,7 +233,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(-
   <section class="trin" data-trin="7">
     <p class="mini">Sidste skridt</p>
     <h2>Tjek din mail.</h2>
-    <p class="lead">Vi har sendt et link til <b id="sendt-til"></b>. Tryk på det inden for 24 timer, og vælg en kode.</p>
+    <p class="lead">Vi har sendt et link til <b id="sendt-til"></b>. <span data-tryk>Tryk</span> på det inden for 24 timer, og vælg en kode.</p>
     <button class="knap" type="button" id="gensend">Gensend link</button>
     <p class="lille" id="gensend-svar" role="status" hidden></p>
     <p class="daempet" style="margin:22px 0 6px">Ingen mail? Kig i uønsket post, eller ring:</p>
@@ -447,6 +447,16 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(-
   });
   document.getElementById("luk-tilbud").addEventListener("click", function () { d.close ? d.close() : d.removeAttribute("open"); });
   d.addEventListener("click", function (e) { if (e.target === d) d.close(); });
+})();
+</script>
+<script>
+// Paa computer med mus hedder det "klik", paa telefon og tablet "tryk".
+(function () {
+  if (!window.matchMedia || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  var ord = { "Tryk": "Klik", "tryk": "klik", "trykker": "klikker" };
+  document.querySelectorAll("[data-tryk]").forEach(function (e) {
+    if (ord[e.textContent]) e.textContent = ord[e.textContent];
+  });
 })();
 </script>
 </body>
