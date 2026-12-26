@@ -115,6 +115,33 @@ input::placeholder{color:#a8a297;font-weight:400;opacity:1}
 .knap2{display:block;width:100%;min-height:50px;background:none;color:var(--birk);border:1px solid var(--birk);border-radius:3px;font:inherit;font-weight:700;cursor:pointer}
 .knap2:disabled{opacity:.5;cursor:default}
 .punkter b span{color:inherit;font-size:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+textarea{display:block;width:100%;min-height:170px;border:1px solid var(--streg);border-radius:3px;background:var(--papir);color:#1b1e21;padding:14px;font:inherit;font-size:18px;resize:vertical}
+textarea::placeholder{color:#7c766c;opacity:1}
+textarea:focus-visible{outline:2px solid var(--birk);outline-offset:2px}
+.eks{align-self:flex-start;min-height:46px;margin:12px 0 4px;padding:0 16px;background:none;color:var(--birk);border:1px solid var(--birk);border-radius:3px;font-weight:600;cursor:pointer}
+.vent{text-align:center;padding:48px 0}
+.vent i{display:block;height:4px;max-width:320px;margin:26px auto;background:var(--streg);border-radius:2px;overflow:hidden}
+.vent i::after{content:"";display:block;width:40%;height:100%;background:var(--birk);animation:glid 1.3s infinite ease-in-out}
+@keyframes glid{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+@media(prefers-reduced-motion:reduce){.vent i::after{animation:none;width:100%}}
+.ark{background:var(--papir);color:#1b1e21;border-radius:3px;margin:0 0 18px;overflow:hidden}
+.ark-ind{padding:18px 16px}
+.ark h3{font-size:16px;margin:20px 0 0;padding-bottom:6px;border-bottom:2px solid #1b1e21}
+.skoen{background:var(--birk);color:#1b1e21;padding:12px 16px;font-weight:600;font-size:15.5px}
+.lin{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 0;border-bottom:1px solid #e4ddd1}
+.lin b{overflow-wrap:anywhere}.lin output{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ret{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:15px;color:#5f594f}
+.ark input.tal{width:84px;min-height:44px;padding:4px 8px;font-size:16px;text-align:right;background:#fff;border:1px solid #cfc6b6;border-radius:3px;color:#1b1e21}
+.fjern{margin-left:auto;min-height:44px;background:none;border:0;color:#5f594f;text-decoration:underline;cursor:pointer}
+.tp{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--sand);border-radius:3px;padding:10px 14px}.tp label{margin:0}
+.ark ul{margin:8px 0 0;padding-left:20px}
+.sum{display:grid;grid-template-columns:1fr auto;gap:4px 16px;margin:18px 0 0;font-variant-numeric:tabular-nums}.sum span:nth-child(even){text-align:right}
+.ialt{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;background:#f2e3c9;padding:16px}.ialt b{font-size:27px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.gemt{display:flex;justify-content:space-between;gap:12px;background:var(--papir);color:#1b1e21;border-radius:3px;padding:13px 15px;margin:0 0 20px;font-weight:600}.gemt span:last-child{white-space:nowrap}
+.obs{border:0;border-radius:4px;padding:26px 22px 22px;width:min(440px,calc(100% - 32px));background:var(--papir);color:#1b1e21}
+.obs::backdrop{background:rgba(10,11,12,.8)}
+.obs p{margin:0 0 14px}.obs h2{margin-bottom:12px}
 </style>
 <script src="/maaling.js" defer></script>
 </head>
@@ -122,91 +149,53 @@ input::placeholder{color:#a8a297;font-weight:400;opacity:1}
 <header class="top">
   <div class="top__ind">
     <a class="logo" href="/">Tele<span>Makker</span></a>
-    <div class="bjaelke" role="progressbar" aria-label="Hvor langt du er" aria-valuemin="1" aria-valuemax="7" aria-valuenow="1"><i id="bjaelke"></i></div>
+    <div class="bjaelke" role="progressbar" aria-label="Hvor langt du er" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1"><i id="bjaelke"></i></div>
   </div>
 </header>
 
 <main>
 
   <section class="trin" data-trin="1">
-    <p class="mini">Prøve · 0 kr.</p>
-    <h1>Prøv TeleMakker gratis.</h1>
-    <p class="lead">Du fortæller, hvad kunden vil have lavet. TeleMakker skriver tilbuddet for dig.</p>
-    <ol class="punkter">
-      <li><b>Fortæl om opgaven</b><span>Dikter eller skriv opgaven.</span></li>
-      <li><b>TeleMakker skriver tilbuddet</b><span>Med tekst, timer, materialer og pris. Du skal ikke regne noget ud selv.</span></li>
-      <li><b>Du kigger det igennem og sender</b><span>Ret det, du vil. Kunden får det først, når du <span data-tryk>trykker</span> send.</span></li>
-    </ol>
-    <p class="lofter">10 gratis tilbud. Intet betalingskort.</p>
-    <div class="bund">
-      <button class="knap" type="button" data-videre>Kom i gang</button>
-      <p class="lille">Har du allerede en konto? <a href="https://app.telemakker.dk">Log ind</a></p>
-    </div>
+    <p class="mini">Prøv gratis</p>
+    <h1>Prøv det på en af dine egne opgaver.</h1>
+    <p class="lead">Fortæl, hvad der skal laves, og se tilbuddet. Du skal ikke oprette dig først. Hvad er dit fag?</p>
+    <div class="chips" id="fag"></div>
+    <div class="bund"><p class="lille">Har du allerede en konto? <a href="https://app.telemakker.dk">Log ind</a></p></div>
   </section>
 
   <section class="trin" data-trin="2">
-    <p class="mini">Sådan virker det</p>
-    <h2>Du siger det. TeleMakker skriver det.</h2>
-    <p class="trinlabel">1 · Det du siger</p>
-    <div class="boble">"Anders vil have nyt terrassedæk, ca. 24 m². Det gamle skal rives op og køres væk. Lærk, skjulte skruer, og trappen skal have tre trin."</div>
-    <div class="pil" aria-hidden="true">↓</div>
-    <p class="trinlabel">2 · Det kunden får</p>
-    <button class="zoom" type="button" id="aabn-tilbud" aria-label="Se hele tilbuddet i stor størrelse">
-      <span class="klip"><img id="eksempel" src="/billeder/tilbud-1.png" width="1190" height="1684"
-           alt="Tilbud på et nyt terrassedæk, med beskrivelse, arbejde og materialer linje for linje."></span>
-      <span class="prisbjaelke"><span>Samlet pris inkl. moms</span><b>40.158,88 kr.</b></span>
-      <span class="zoom-maerke"><span data-tryk>Tryk</span> for at se det stort</span>
-    </button>
-    <p class="daempet">Navne og priser er kun et eksempel.</p>
-    <div class="bund">
-      <button class="knap" type="button" data-videre>Videre</button>
-      <button class="tilbage" type="button" data-tilbage>Tilbage</button>
+    <div id="skriv">
+      <p class="mini">Opgaven</p>
+      <h2>Hvad skal der laves?</h2>
+      <p class="lead">Sig det, som du ville sige det til din svend. Mål og materialer gør tilbuddet bedre.</p>
+      <p class="fejl" id="opgave-fejl" role="alert" hidden></p>
+      <label class="sr" for="opgave">Opgaven</label>
+      <textarea id="opgave" maxlength="1500"></textarea>
+      <button class="eks" type="button" id="eksempel">Brug et eksempel</button>
+      <p class="daempet">Vil du hellere tale? Brug mikrofonen på telefonens tastatur. Skriv ikke kundens navn eller adresse, det skal vi ikke bruge her.</p>
+      <button class="knap" type="button" id="lav">Skriv tilbuddet</button>
+      <p class="lille">Teksten slettes efter et døgn, hvis du ikke opretter dig. <a href="/juridisk/privatlivspolitik/" target="_blank" rel="noopener">Sådan passer vi på dine oplysninger</a>.</p>
+      <button class="tilbage" type="button" data-tilbage>Skift fag</button>
     </div>
+    <div class="vent" id="vent" role="status" hidden><h2>Dit tilbud bliver skrevet.</h2><p class="daempet">Arbejde, timer og materialer. Det tager typisk under et minut.</p><i></i></div>
   </section>
 
   <section class="trin" data-trin="3">
-    <p class="mini">Dit fag</p>
-    <h2>Hvad er dit fag?</h2>
-    <p class="lead"><span data-tryk>Tryk</span> på dit fag. Så går du videre.</p>
-    <div class="chips" id="fag"></div>
-    <div class="bund">
-      <button class="tilbage" type="button" data-tilbage>Tilbage</button>
-    </div>
+    <p class="mini">Dit tilbud</p>
+    <h2>Her er dit tilbud.</h2>
+    <p class="lead">Ret timer og priser, så det passer.</p>
+    <div class="ark" id="ark"></div>
+    <p class="fejl" id="ret-fejl" role="alert" hidden></p>
+    <button class="knap" type="button" id="behold">Behold tilbuddet, og få 10 gratis</button>
+    <p class="lille">Gratis. Intet betalingskort.</p>
+    <button class="tilbage" type="button" id="mere">Prøv en opgave mere først</button>
   </section>
 
   <section class="trin" data-trin="4">
-    <p class="mini">Din timepris</p>
-    <h2>Hvad er din timepris?</h2>
-    <p class="lead">Så regner TeleMakker prisen på dit arbejde rigtigt. Du kan altid ændre den.</p>
-    <div class="felt">
-      <label for="timepris">Timepris uden moms</label>
-      <div class="med-enhed">
-        <input type="text" id="timepris" inputmode="decimal" autocomplete="off" maxlength="12" placeholder="fx 550">
-        <span>kr. i timen</span>
-      </div>
-    </div>
-    <p class="fejl" id="timepris-fejl" hidden></p>
-    <div class="bund">
-      <button class="knap" type="button" id="timepris-videre">Videre</button>
-      <button class="tilbage" type="button" data-tilbage>Tilbage</button>
-    </div>
-  </section>
-
-  <section class="trin" data-trin="5">
-    <p class="mini">Dit program</p>
-    <h2>Hvilket regnskabsprogram bruger du?</h2>
-    <p class="lead">Se dit tilbud i det program, du allerede bruger. <span data-tryk>Tryk</span> på dit program.</p>
-    <div class="chips" id="program"></div>
-    <div class="bund">
-      <button class="knap" type="button" id="program-over">Spring over</button>
-      <button class="tilbage" type="button" data-tilbage>Tilbage</button>
-    </div>
-  </section>
-
-  <section class="trin" data-trin="6">
     <p class="mini">Din konto</p>
-    <h2>Sidste trin: lidt om dig.</h2>
-    <p class="lead">Vi sender dig en mail, så du kan logge ind.</p>
+    <h2>Hvem skal tilbuddet ligge hos?</h2>
+    <p class="lead">Vi sender dig en mail, så du kan logge ind. Vi ringer måske også og hører, hvordan det gik.</p>
+    <div class="gemt" id="gemt" hidden><span>Dit tilbud, skøn med moms</span><span id="gemt-sum"></span></div>
     <form id="form" novalidate>
       <div class="felt"><label for="firma">Firmanavn</label>
         <input type="text" id="firma" name="firma" autocomplete="organization" maxlength="160" required placeholder="fx Hansens Tømrer ApS"></div>
@@ -234,14 +223,14 @@ input::placeholder{color:#a8a297;font-weight:400;opacity:1}
     </div>
   </section>
 
-  <section class="trin" data-trin="7">
+  <section class="trin" data-trin="5">
     <p class="mini">Næsten færdig</p>
     <h2>Tjek din mail.</h2>
     <p class="lead">Vi har sendt en mail til <b id="sendt-til"></b>.</p>
     <ol class="punkter">
       <li><b>Åbn mailen fra TeleMakker</b></li>
       <li><b><span data-tryk>Tryk</span> på linket i mailen</b><span>Linket virker i 24 timer.</span></li>
-      <li><b>Vælg en kode</b><span>Så er du logget ind.</span></li>
+      <li><b>Vælg en kode</b><span>Så er du logget ind. Er det din første konto hos os, ligger tilbuddet klar.</span></li>
     </ol>
     <p class="daempet" style="margin:6px 0 6px">Ingen mail efter et par minutter? Kig i spam, eller ring til os:</p>
     <a class="tlf" href="tel:+4570180303">70 18 03 03</a>
@@ -254,12 +243,19 @@ input::placeholder{color:#a8a297;font-weight:400;opacity:1}
 
 </main>
 
+<dialog class="obs" id="obs" aria-labelledby="obs-h">
+  <h2 id="obs-h">Det her er kun et prøvetilbud.</h2>
+  <p>Priserne og timerne er et <b>skøn</b>. De er ikke dine egne.</p>
+  <p>Når vi får dine prislister, bliver tilbuddene mere præcise, for så regner vi med dine priser.</p>
+  <button class="knap" type="button" id="obs-ok" autofocus>Det er forstået</button>
+</dialog>
+
 <script>
 (function () {
   // Platformen ligger paa en anden adresse. Adressen staar her og kommer
   // aldrig fra sidens link, saa ingen kan sende formularen et andet sted hen.
   var API = location.hostname === "localhost" ? "http://localhost:3196" : "https://app.telemakker.dk";
-  var SIDSTE = 7;
+  var SIDSTE = 5;
 
   // Samme liste og noegler som lib/fag.js paa platformen.
   var FAG = [["toemrer","Tømrer"],["snedker","Snedker"],["murer","Murer"],["maler","Maler"],
@@ -268,14 +264,9 @@ input::placeholder{color:#a8a297;font-weight:400;opacity:1}
     ["brolaegger","Brolægger"],["koeletekniker","Køletekniker"],["ventilation","Ventilation"],
     ["isolering","Isolering"],["facaderens","Facaderens"],["entreprenoer","Entreprenør"],["andet","Andet fag"]];
 
-  // Hvad der kan kobles paa, spoerges platformen om, saa siden aldrig lover
-  // en forbindelse, der ikke er aaben. Svarer den ikke, gaelder det her.
-  var PROGRAM = [["economic","e-conomic",true],["dinero","Dinero",true],["eregnskab","e-Regnskab",true],
-    ["apacta","Apacta",true]];
-
   var svar = {};
-  try { svar = JSON.parse(sessionStorage.getItem("tm-proev") || "{}"); } catch (e) {}
-  function gem() { try { sessionStorage.setItem("tm-proev", JSON.stringify(svar)); } catch (e) {} }
+  try { svar = JSON.parse(sessionStorage.getItem("tm-proev2") || "{}"); } catch (e) {}
+  function gem() { try { sessionStorage.setItem("tm-proev2", JSON.stringify(svar)); } catch (e) {} }
 
   var $ = function (id) { return document.getElementById(id); };
   var aktiv = 1;
@@ -290,6 +281,7 @@ input::placeholder{color:#a8a297;font-weight:400;opacity:1}
     document.querySelector(".bjaelke").setAttribute("aria-valuenow", n);
     if (push) history.pushState({ trin: n }, "", "#" + n);
     window.scrollTo(0, 0);
+    if ($("obs").open && n !== 3) $("obs").close();
   }
 
   function videre() { vis(aktiv + 1, true); }
@@ -301,6 +293,7 @@ input::placeholder{color:#a8a297;font-weight:400;opacity:1}
     var n = Number((location.hash || "#1").slice(1)) || 1;
     // Kontoen er oprettet: tilbage-knappen maa ikke aabne formularen igen.
     if (svar.sendt) n = SIDSTE;
+    else if (n >= 3 && !svar.tilbud) n = 1;
     vis(n, false);
   });
 
@@ -330,36 +323,147 @@ input::placeholder{color:#a8a297;font-weight:400;opacity:1}
     });
   }
 
-  tegnValg($("fag"), FAG, "fag", videre);
-
-  function tegnProgram() {
-    tegnValg($("program"), PROGRAM.concat([["ingen","Ikke noget endnu",true]]), "program", videre);
-  }
-  tegnProgram();
-  $("program-over").onclick = function () { svar.program = ""; gem(); tegnProgram(); videre(); };
-  fetch(API + "/api/proeve").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
-    if (!d || !d.programmer) return;
-    PROGRAM = PROGRAM.map(function (p) { return [p[0], p[1], Boolean(d.programmer[p[0]])]; });
-    tegnProgram();
-  }).catch(function () {});
-
-  // Timeprisen skal udfyldes, for den bruges paa arbejdet i hvert tilbud.
-  // "550 kr.", "550,-" og "550,00" godtages alle.
-  $("timepris").value = svar.timepris || "";
-  $("timepris").addEventListener("input", function () { $("timepris-fejl").hidden = true; });
-  $("timepris-videre").onclick = function () {
-    var t = $("timepris").value.trim();
-    var tal = Number(t.replace(/kr\.?|,-|\s/gi, "").replace(",", "."));
-    if (!t || !isFinite(tal) || tal <= 0 || tal > 10000) {
-      $("timepris-fejl").textContent = t ? "Skriv timeprisen som et beløb i kroner, fx 550." : "Du skal udfylde din timepris for at gå videre, fx 550.";
-      $("timepris-fejl").hidden = false;
-      return;
-    }
-    $("timepris-fejl").hidden = true;
-    svar.timepris = t;
-    gem();
-    videre();
+  var EKSEMPEL = {
+    toemrer: "Nyt terrassedæk på cirka 24 m² i trykimprægneret træ. Det gamle skal rives op og køres væk, og der skal laves en trappe med tre trin.",
+    maler: "Mal stue og gang, cirka 95 m² væg. Der er huller, der skal spartles, og loftet i stuen på 32 m² skal have to gange.",
+    elektriker: "Ladeboks til elbil på gavlen, cirka 18 meter fra tavlen, med ny gruppe. Og to udendørs stikkontakter ved terrassen.",
+    vvs: "Skift toilettet til et væghængt med indbygget cisterne, og sæt ny håndvask og nyt blandingsbatteri op på samme badeværelse.",
+    murer: "Nye gulvfliser på et badeværelse på 7 m². De gamle skal hugges op, og der skal laves ny vådrumsmembran.",
+    anlaegsgartner: "Ny indkørsel i belægningssten på 60 m². Det gamle grus skal graves af, og der skal kantsten langs den ene side.",
+    kloakmester: "Ny brønd og 12 meter kloakrør i haven. Der skal graves op og lægges græs igen bagefter.",
+    koeletekniker: "Luft til luft-varmepumpe i stuen med udedel på gavlen. Der er cirka 5 meter rør imellem."
   };
+  function eksempel() { return EKSEMPEL[svar.fag] || "Skift 2 udvendige døre på 90 x 210 cm, og mal karmene bagefter."; }
+  function hint() { $("opgave").placeholder = "fx " + eksempel(); }
+
+  tegnValg($("fag"), FAG, "fag", function () { hint(); videre(); });
+  hint();
+
+  var MAKS = 2, arbejder = false, retTid = 0, retNr = 0;
+  function kald(sti, krop) {
+    return fetch(API + sti, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(krop) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) {
+        if (!r.ok) { var f = new Error(d.fejl || ""); f.kode = d.kode; throw f; }
+        return d;
+      }); });
+  }
+  function kr(n) { return Number(n || 0).toLocaleString("da-DK", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " kr."; }
+  function talFra(t) {
+    t = String(t).replace(/\s|kr\.?/gi, "");
+    if (t.indexOf(",") > -1) t = t.replace(/\./g, "").replace(",", ".");
+    var n = Number(t);
+    return t !== "" && isFinite(n) && n >= 0 ? n : null;
+  }
+  // Alt fra serveren og fra ham selv saettes som tekst, aldrig som HTML.
+  function lav(navn, klasse, tekst) { var e = document.createElement(navn); if (klasse) e.className = klasse; if (tekst != null) e.textContent = tekst; return e; }
+
+  $("opgave").value = svar.opgave || "";
+  $("opgave").addEventListener("input", function () { svar.opgave = $("opgave").value; gem(); $("opgave-fejl").hidden = true; });
+  $("eksempel").onclick = function () { svar.opgave = $("opgave").value = eksempel(); gem(); $("opgave-fejl").hidden = true; };
+
+  function opgaveFejl(t) { $("opgave-fejl").textContent = t; $("opgave-fejl").hidden = false; window.scrollTo(0, 0); }
+
+  $("lav").onclick = function () {
+    if (arbejder) return;
+    var t = $("opgave").value.trim();
+    if (t.length < 15) return opgaveFejl("Skriv lidt mere om opgaven, fx hvad der skal laves, og hvor stort det er.");
+    arbejder = true;
+    $("skriv").hidden = true; $("vent").hidden = false; window.scrollTo(0, 0);
+    if (window.maal) window.maal("proev_opgave_sendt", true);
+    kald("/api/proeve/tilbud", { fag: svar.fag || "", besked: t, hjemmeside: $("hjemmeside").value }).then(function (d) {
+      svar.tilbud = d; svar.set = false; svar.brugt = (svar.brugt || 0) + 1; gem();
+      if (window.maal) window.maal("proev_tilbud_vist", true);
+      tegnTilbud(); vis(3, aktiv !== 3); obs();
+    }).catch(function (f) {
+      if (f.kode === "loft") { $("form-fejl").textContent = f.message; $("form-fejl").hidden = false; vis(4, true); }
+      else opgaveFejl(f.message && f.message !== "Failed to fetch" ? f.message : "Det gik ikke igennem. Tjek din forbindelse, og prøv igen. Din tekst er her endnu.");
+    }).finally(function () { arbejder = false; $("skriv").hidden = false; $("vent").hidden = true; });
+  };
+
+  // KASPER 26. december 2026: en boks, man ikke kan misse. Den kan kun lukkes
+  // med knappen, og den samme besked staar fast oeverst paa tilbuddet.
+  function obs() {
+    var d = $("obs");
+    if (svar.set || !svar.tilbud || d.open) return;
+    if (d.showModal) d.showModal(); else d.setAttribute("open", "");
+  }
+  // Escape og telefonens tilbage-knap kan lukke en dialog trods preventDefault.
+  // Er der ikke trykket paa knappen, kommer den igen.
+  $("obs").addEventListener("cancel", function (e) { e.preventDefault(); });
+  $("obs").addEventListener("close", function () { if (!svar.set && aktiv === 3) obs(); });
+  $("obs-ok").onclick = function () { svar.set = true; gem(); var d = $("obs"); if (d.close) d.close(); else d.removeAttribute("open"); };
+
+  function felt(vaerdi, navn, ved) {
+    var i = lav("input", "tal"); i.type = "text"; i.inputMode = "decimal"; i.autocomplete = "off";
+    i.value = String(vaerdi).replace(".", ","); i.setAttribute("aria-label", navn);
+    i.addEventListener("input", function () { var n = talFra(i.value); if (n != null) { ved(n); ret(); } });
+    return i;
+  }
+  function tegnTilbud() {
+    var t = svar.tilbud, ark = $("ark"), ind = lav("div", "ark-ind");
+    if (!t) return;
+    ark.textContent = "";
+    ark.appendChild(lav("div", "skoen", "Prøvetilbud. Priserne er et skøn og bliver mere præcise med din egen prisliste."));
+    var tp = lav("div", "tp"), l = lav("label", "", "Din timepris"), f = felt(t.timepris, "Din timepris", function (n) { t.timepris = n; });
+    f.id = "timepris"; l.htmlFor = "timepris"; tp.appendChild(l); tp.appendChild(f); tp.appendChild(lav("span", "", "kr. uden moms"));
+    ind.appendChild(tp);
+    [["arbejde", "Arbejde"], ["materiale", "Materialer"]].forEach(function (g) {
+      if (!t.linjer.some(function (x) { return x.slags === g[0]; })) return;
+      ind.appendChild(lav("h3", "", g[1]));
+      t.linjer.forEach(function (x, nr) {
+        if (x.slags !== g[0]) return;
+        var r = lav("div", "lin"), u = lav("div", "ret"), o = lav("output");
+        o.id = "bel" + nr;
+        r.appendChild(lav("b", "", x.tekst)); r.appendChild(o);
+        if (x.slags === "arbejde" && x.prisform !== "fast") {
+          u.appendChild(felt(x.timer, "Timer: " + x.tekst, function (n) { x.timer = n; })); u.appendChild(lav("span", "", "timer"));
+        } else {
+          u.appendChild(felt(x.antal, "Antal: " + x.tekst, function (n) { x.antal = n; }));
+          u.appendChild(lav("span", "", (x.enhed || "stk") + (x.slags === "materiale" ? ", indkøb " : " à ")));
+          u.appendChild(felt(x.stkpris, "Pris: " + x.tekst, function (n) { x.stkpris = n; x.kilde = "sagt i samtalen"; }));
+          u.appendChild(lav("span", "", /^(skønnet|anslået)/.test(x.kilde || "") ? "kr. (skøn)" : "kr."));
+        }
+        var k = lav("button", "fjern", "Fjern"); k.type = "button"; k.setAttribute("aria-label", "Fjern: " + x.tekst);
+        k.onclick = function () { t.linjer.splice(nr, 1); tegnTilbud(); ret(); };
+        u.appendChild(k); r.appendChild(u); ind.appendChild(r);
+      });
+    });
+    if (t.forbehold && t.forbehold.length) {
+      ind.appendChild(lav("h3", "", "Forbehold"));
+      var ul = lav("ul"); t.forbehold.forEach(function (x) { ul.appendChild(lav("li", "", x)); }); ind.appendChild(ul);
+    }
+    var s = lav("div", "sum"); s.id = "sum"; ind.appendChild(s); ark.appendChild(ind);
+    var i = lav("div", "ialt"); i.appendChild(lav("span", "", "Skøn, samlet pris med moms")); var b = lav("b"); b.id = "ialt"; i.appendChild(b); ark.appendChild(i);
+    $("mere").hidden = (svar.brugt || 0) >= MAKS;
+    tal();
+  }
+  function tal() {
+    var o = svar.tilbud.ordre;
+    svar.tilbud.linjer.forEach(function (x, nr) { var e = $("bel" + nr), p = o.poster[nr]; if (e && p) e.textContent = kr(p.beloeb); });
+    $("sum").textContent = "";
+    [["Arbejde", o.arbejde], ["Materialer med " + svar.tilbud.avance + " % avance", o.materialer], ["I alt uden moms", o.ekskl], ["Moms 25 %", o.moms]]
+      .forEach(function (r) { $("sum").appendChild(lav("span", "", r[0])); $("sum").appendChild(lav("span", "", kr(r[1]))); });
+    $("ialt").textContent = $("gemt-sum").textContent = kr(o.total);
+    $("gemt").hidden = false;
+  }
+  // Serveren regner, saa tallet her er det samme som paa platformen.
+  var retVenter = Promise.resolve();
+  function sendRet() {
+    var nr = ++retNr, t = svar.tilbud;
+    retVenter = kald("/api/proeve/tilbud/ret", { token: t.token, linjer: t.linjer, timepris: t.timepris }).then(function (d) {
+      if (nr !== retNr || svar.tilbud !== t) return;
+      t.ordre = d.ordre; gem(); tal(); $("ret-fejl").hidden = true;
+    }).catch(function (f) { if (nr !== retNr) return; $("ret-fejl").textContent = f.message || "Prisen kunne ikke regnes om. Prøv igen."; $("ret-fejl").hidden = false; throw f; });
+    retVenter.catch(function () {});
+    return retVenter;
+  }
+  function ret() { gem(); clearTimeout(retTid); retTid = setTimeout(function () { retTid = 0; sendRet(); }, 350); }
+  $("behold").onclick = function () {
+    // En rettelse, der endnu ikke er sendt, skal med over paa kontoen.
+    if (retTid) { clearTimeout(retTid); retTid = 0; sendRet(); }
+    retVenter.then(function () { if (window.maal) window.maal("proev_behold", true); vis(4, true); }, function () { $("ret-fejl").scrollIntoView({ block: "center" }); });
+  };
+  $("mere").onclick = function () { svar.opgave = $("opgave").value = ""; gem(); vis(2, true); };
 
   ["firma", "navn", "telefon", "email"].forEach(function (id) {
     $(id).value = svar[id] || "";
@@ -387,7 +491,7 @@ input::placeholder{color:#a8a297;font-weight:400;opacity:1}
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         firma: firma, navn: navn, telefon: telefon, email: email, fag: svar.fag || "",
-        timepris: svar.timepris || "", program: svar.program || "",
+        timepris: svar.tilbud ? String(svar.tilbud.timepris) : "", tilbud: svar.tilbud ? svar.tilbud.token : "",
         accept: true, hjemmeside: $("hjemmeside").value,
       }),
     }).then(function (r) {
@@ -415,7 +519,7 @@ input::placeholder{color:#a8a297;font-weight:400;opacity:1}
     svar.sendt = "";
     gem();
     $("gensend-svar").hidden = true;
-    vis(6, true);
+    vis(4, true);
     $("email").focus();
     $("email").select();
   };
@@ -450,28 +554,11 @@ input::placeholder{color:#a8a297;font-weight:400;opacity:1}
   // og faa at vide, at der er sendt en mail, som aldrig blev sendt.
   var start = Number((location.hash || "#1").slice(1)) || 1;
   if (svar.sendt) { $("sendt-til").textContent = svar.sendt; start = SIDSTE; }
-  else if (start >= SIDSTE) start = 1;
+  else if (start >= SIDSTE || (start >= 3 && !svar.tilbud) || (start > 1 && !svar.fag)) start = 1;
+  if (svar.tilbud) tegnTilbud();
   history.replaceState({ trin: start }, "", start > 1 ? "#" + start : location.pathname);
   vis(start, false);
-})();
-</script>
-<dialog class="stort" id="stort-tilbud" aria-label="Eksempel på tilbud">
-  <div class="stort-top"><span>Eksempel · 2 sider</span><button type="button" id="luk-tilbud">Luk</button></div>
-  <div class="stort-sider">
-    <img src="/billeder/tilbud-1.png" width="1190" height="1684" loading="lazy" alt="Tilbud side 1: beskrivelse, arbejde og materialer.">
-    <img src="/billeder/tilbud-2.png" width="1190" height="1684" loading="lazy" alt="Tilbud side 2: samlet pris, tidsplan, særlige ønsker og forbehold.">
-  </div>
-</dialog>
-
-<script>
-(function () {
-  var d = document.getElementById("stort-tilbud");
-  document.getElementById("aabn-tilbud").addEventListener("click", function () {
-    if (d.showModal) d.showModal(); else d.setAttribute("open", "");
-    d.scrollTop = 0;
-  });
-  document.getElementById("luk-tilbud").addEventListener("click", function () { d.close ? d.close() : d.removeAttribute("open"); });
-  d.addEventListener("click", function (e) { if (e.target === d) d.close(); });
+  if (start === 3) obs();
 })();
 </script>
 <script>
