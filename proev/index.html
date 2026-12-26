@@ -393,6 +393,7 @@ input::placeholder{color:#a8a297;font-weight:400;opacity:1}
     }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (d) {
         if (!r.ok) throw new Error(d.fejl || "");
+        if (window.maal) window.maal("proevekonto_oprettet", true);
         svar.sendt = email;
         gem();
         $("sendt-til").textContent = email;

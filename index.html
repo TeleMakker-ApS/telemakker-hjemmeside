@@ -1333,6 +1333,7 @@ var roligt = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       });
       var krop = await svar.json().catch(function () { return {}; });
       if (!svar.ok) throw new Error(krop.fejl || "Det gik ikke igennem.");
+      if (window.maal) window.maal("ring_til_mig_sendt", true);
       form.hidden = true;
       kvittering.hidden = false;
       kvittering.scrollIntoView({ block: "center", behavior: "smooth" });
