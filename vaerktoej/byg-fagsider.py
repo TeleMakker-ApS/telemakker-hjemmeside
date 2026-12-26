@@ -297,6 +297,7 @@ footer .fod-adresse{{display:block;border-top:1px solid rgba(255,255,255,.1);mar
 {{"@type":"WebPage","@id":"{url}#side","url":"{url}","name":"Tilbudsstyring til {flertal}","inLanguage":"da-DK","isPartOf":{{"@id":"https://www.telemakker.dk/#website"}},"publisher":{{"@id":"https://www.telemakker.dk/#organisation"}},"breadcrumb":{{"@id":"{url}#sti"}}}},
 {{"@type":"BreadcrumbList","@id":"{url}#sti","itemListElement":[{{"@type":"ListItem","position":1,"name":"TeleMakker","item":"https://www.telemakker.dk/"}},{{"@type":"ListItem","position":2,"name":"Tilbudsstyring til {flertal}","item":"{url}"}}]}}]}}
 </script>
+<script src="/maaling.js" defer></script>
 </head>
 <body>
 

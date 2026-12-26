@@ -227,6 +227,7 @@ SIDE = """<!doctype html>
 <meta property="og:locale" content="da_DK">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://www.telemakker.dk/juridisk/%(mappe)s">
+<script src="/maaling.js" defer></script>
 </head>
 <body>
 
