@@ -5,6 +5,20 @@
    Skaermoptagelse er slaaet fra. Paa /proev/ skjules teksten i det, der
    klikkes paa, fordi siden kan vise, hvad den besoegende selv har skrevet. */
 (function () {
+  /* EGNE HAENDELSER: window.maal('navn'). Kun navnet sendes, aldrig det,
+     den besoegende har skrevet. Kaldes den, foer PostHog er hentet, venter
+     den i koeen. Er PostHog blokeret, sker der ingenting. */
+  var koe = [], klar = false, talt = {};
+  function send(navn) { try { window.posthog.capture(navn); } catch (f) {} }
+  window.maal = function (navn, kunEnGang) {
+    if (kunEnGang && talt[navn]) return;
+    talt[navn] = true;
+    if (klar) send(navn); else koe.push(navn);
+  };
+  document.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('a[href^="tel:"]')) window.maal('telefon_klik');
+  });
+
   // Maal kun paa den rigtige side, ikke naar den aabnes lokalt.
   if (!/(^|\.)telemakker\.dk$/.test(location.hostname)) return;
 
@@ -22,6 +36,8 @@
       disable_surveys: true,
       mask_all_text: location.pathname.indexOf('/proev') === 0
     });
+    klar = true;
+    koe.splice(0).forEach(send);
   };
   document.head.appendChild(s);
 })();
