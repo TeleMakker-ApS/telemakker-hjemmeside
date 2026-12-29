@@ -139,6 +139,14 @@ textarea:focus-visible{outline:2px solid var(--birk);outline-offset:2px}
 .sum{display:grid;grid-template-columns:1fr auto;gap:4px 16px;margin:18px 0 0;font-variant-numeric:tabular-nums}.sum span:nth-child(even){text-align:right}
 .ialt{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;background:#f2e3c9;padding:16px}.ialt b{font-size:27px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .gemt{display:flex;justify-content:space-between;gap:12px;background:var(--papir);color:#1b1e21;border-radius:3px;padding:13px 15px;margin:0 0 20px;font-weight:600}.gemt span:last-child{white-space:nowrap}
+.lead--taet{margin-bottom:14px}
+.chips--rul{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 14px;padding:3px 16px}.chips--rul .valg{flex:none}
+.boble small{display:block;color:var(--birk);font-weight:600;font-size:14px}
+.ark--eks{margin-bottom:16px;flex:none}.ark--eks .ark-ind{padding:2px 16px 16px}.ark--eks .lin{font-size:16px}.ark--eks .lin b{font-weight:600}
+.lin small{color:#5f594f;font-size:14.5px}
+.fast{position:sticky;bottom:0;z-index:1;background:var(--antracit);border-top:1px solid var(--streg);padding:12px 0 calc(12px + env(safe-area-inset-bottom))}
+select{display:block;width:100%;min-height:50px;margin:0 0 15px;padding:0 13px;font:inherit;background:var(--papir);color:#1b1e21;border:1px solid var(--streg);border-radius:3px}
+select:focus-visible{outline:2px solid var(--birk);outline-offset:2px}
 .obs{border:0;border-radius:4px;padding:26px 22px 22px;width:min(440px,calc(100% - 32px));background:var(--papir);color:#1b1e21}
 .obs::backdrop{background:rgba(10,11,12,.8)}
 .obs p{margin:0 0 14px}.obs h2{margin-bottom:12px}
@@ -156,10 +164,15 @@ textarea:focus-visible{outline:2px solid var(--birk);outline-offset:2px}
 <main>
 
   <section class="trin" data-trin="1">
-    <p class="mini">Prøv gratis</p>
-    <h1>Prøv det på en af dine egne opgaver.</h1>
-    <p class="lead">Fortæl, hvad der skal laves, og se tilbuddet. Du skal ikke oprette dig først. Hvad er dit fag?</p>
-    <div class="chips" id="fag"></div>
+    <h1>Sig opgaven. Så er tilbuddet skrevet.</h1>
+    <p class="lead lead--taet">Her er et eksempel. Vælg dit fag, og prøv bagefter med din egen opgave.</p>
+    <div class="chips chips--rul" id="fag" role="group" aria-label="Vælg dit fag"></div>
+    <div class="boble"><small>Det siger du</small><span id="sagt"></span></div>
+    <div class="ark ark--eks" id="eks"></div>
+    <div class="fast"><button class="knap" type="button" id="egen">Prøv med din egen opgave</button></div>
+    <button class="knap2" type="button" id="brug">Ret i det her tilbud</button>
+    <p class="fejl" id="brug-fejl" role="alert" hidden style="margin-top:12px"></p>
+    <p class="lille" style="margin-top:12px">Gratis. Du skal ikke oprette dig først.</p>
     <div class="bund"><p class="lille">Har du allerede en konto? <a href="https://app.telemakker.dk">Log ind</a></p></div>
   </section>
 
@@ -169,13 +182,15 @@ textarea:focus-visible{outline:2px solid var(--birk);outline-offset:2px}
       <h2>Hvad skal der laves?</h2>
       <p class="lead">Sig det, som du ville sige det til din svend. Mål og materialer gør tilbuddet bedre.</p>
       <p class="fejl" id="opgave-fejl" role="alert" hidden></p>
-      <label class="sr" for="opgave">Opgaven</label>
+      <label for="fagvalg">Dit fag</label>
+      <select id="fagvalg"></select>
+      <label for="opgave">Opgaven</label>
       <textarea id="opgave" maxlength="1500"></textarea>
       <button class="eks" type="button" id="eksempel">Brug et eksempel</button>
       <p class="daempet">Vil du hellere tale? Brug mikrofonen på telefonens tastatur. Skriv ikke kundens navn eller adresse, det skal vi ikke bruge her.</p>
       <button class="knap" type="button" id="lav">Skriv tilbuddet</button>
-      <p class="lille">Teksten slettes efter et døgn, hvis du ikke opretter dig. <a href="/juridisk/privatlivspolitik/" target="_blank" rel="noopener">Sådan passer vi på dine oplysninger</a>.</p>
-      <button class="tilbage" type="button" data-tilbage>Skift fag</button>
+      <p class="lille">Vi kan læse det, du skriver, så vi kan gøre TeleMakker bedre. Teksten slettes efter et døgn, hvis du ikke opretter dig. <a href="/juridisk/privatlivspolitik/" target="_blank" rel="noopener">Sådan passer vi på dine oplysninger</a>.</p>
+      <button class="tilbage" type="button" id="til-eks">Se eksemplet igen</button>
     </div>
     <div class="vent" id="vent" role="status" hidden><h2>Dit tilbud bliver skrevet.</h2><p class="daempet">Arbejde, timer og materialer. Det tager typisk under et minut.</p><i></i></div>
   </section>
@@ -297,47 +312,92 @@ textarea:focus-visible{outline:2px solid var(--birk);outline-offset:2px}
     vis(n, false);
   });
 
-  function tegnValg(vaert, liste, felt, ved) {
-    vaert.innerHTML = "";
-    liste.forEach(function (v) {
-      var k = document.createElement("button");
-      k.type = "button";
-      k.className = "valg" + (v[3] ? " valg--bred" : "");
-      var b = document.createElement("span");
-      b.textContent = v[1];
-      k.appendChild(b);
-      if (v[2] === false) {
-        k.disabled = true;
-        var s = document.createElement("small");
-        s.textContent = "ikke klar endnu";
-        k.appendChild(s);
-      }
-      k.setAttribute("aria-pressed", svar[felt] === v[0] ? "true" : "false");
+  // HVOR LANGT NAAR DE? Kun trinnets navn og hvilken video, linket kom fra.
+  // Intet om, hvem han er. Hvert trin taelles én gang pr. besoeg.
+  if (!svar.video) { try { svar.video = new URLSearchParams(location.search).get("utm_content") || ""; } catch (e) {} }
+  function tael(trin, tilbud) {
+    svar.talt = svar.talt || {};
+    // "behold" sendes igen for et nyt tilbud, men taelles ikke igen.
+    var igen = Boolean(svar.talt[trin]);
+    if (igen && !tilbud) return;
+    svar.talt[trin] = 1; gem();
+    try {
+      fetch(API + "/api/proeve/trin", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ trin: trin, video: svar.video, tilbud: tilbud, igen: igen }) }).catch(function () {});
+    } catch (e) {}
+  }
+
+  // FAERDIGE EKSEMPLER med prøvetilbuddets egne priser. Skrives af platformens
+  // vaerktoej, ret dem ikke i haanden. Linje: [a/m, tekst, maengde, enhed, beloeb].
+  // sum: arbejde, materialer, uden moms, moms, med moms.
+  var EKSEMPLER = {"toemrer":{"tekst":"Nyt terrassedæk på 24 m² i trykimprægneret træ. Det gamle skal rives op og køres væk, og der skal laves en trappe med tre trin.","avance":15,"sum":[16100,8403.05,24503.05,6125.76,30628.81],"linjer":[["a","Riv det gamle dæk op og kør det væk",5,"timer",2875],["a","Læg strøer og nye brædder",19,"timer",10925],["a","Byg trappe med tre trin",4,"timer",2300],["m","Terrassebræt trykimprægneret 28x120",215,"m",2967],["m","Strøer trykimprægneret 45x95",55,"m",1075.25],["m","Terrasseskruer rustfri",4,"pakke",1025.8],["m","Trappe trin",3,"stk",2242.5],["m","Bortskaffelse affald",1,"stk",1092.5]]},"maler":{"tekst":"Mal stue og gang, cirka 95 m² væg. Der er huller, der skal spartles, og loftet på 32 m² skal have to gange.","avance":15,"sum":[8662.5,3013,11675.5,2918.88,14594.38],"linjer":[["a","Dæk af og spartl huller",4,"timer",1980],["a","Mal vægge to gange",9.5,"timer",4702.5],["a","Mal loft to gange",4,"timer",1980],["m","Vægmaling",25,"l",1725],["m","Loftmaling",9,"l",517.5],["m","Spartelmasse",1,"spand",230],["m","Afdækningspap",2,"rulle",184],["m","Malertape",4,"rulle",184],["m","Malerruller og pensler",1,"sæt",172.5]]},"elektriker":{"tekst":"Ladeboks til elbil på gavlen, 18 meter fra tavlen, med ny gruppe. Og to udendørs stikkontakter ved terrassen.","avance":15,"sum":[5652.5,6900,12552.5,3138.13,15690.63],"linjer":[["a","Træk kabel og sæt ladeboks op",6,"timer",3570],["a","Ny gruppe i tavlen",1.5,"timer",892.5],["a","Sæt to udendørs stikkontakter op",2,"timer",1190],["m","Ladeboks elbil",1,"stk",4830],["m","Installationskabel 5G6",20,"m",1104],["m","HPFI relæ",1,"stk",333.5],["m","Automatsikring",1,"stk",46],["m","Stikkontakt udendørs",2,"stk",379.5],["m","Kabel PVIK 3G2,5",15,"m",207]]},"vvs":{"tekst":"Skift toilettet til et væghængt med indbygget cisterne, og sæt ny håndvask og nyt blandingsbatteri op.","avance":15,"sum":[7187.5,5663.75,12851.25,3212.81,16064.06],"linjer":[["a","Afmontér det gamle toilet og håndvask",1.5,"timer",937.5],["a","Montér cisterne og væghængt toilet",7.5,"timer",4687.5],["a","Montér håndvask og batteri",2.5,"timer",1562.5],["m","Toilet væghængt",1,"stk",1955],["m","Indbygningscisterne",1,"stk",2070],["m","Håndvask",1,"stk",632.5],["m","Blandingsbatteri håndvask",1,"stk",552],["m","Vandlås",1,"stk",109.25],["m","Fittings",6,"stk",276],["m","Silikone sanitet",1,"stk",69]]},"murer":{"tekst":"Nye gulvfliser på et badeværelse på 7 m². De gamle skal hugges op, og der skal laves ny vådrumsmembran.","avance":15,"sum":[10925,4996.18,15921.18,3980.3,19901.48],"linjer":[["a","Hug de gamle fliser op",6,"timer",3450],["a","Læg vådrumsmembran",2,"timer",1150],["a","Læg fliser og fug",11,"timer",6325],["m","Gulvfliser",7.7,"m2",2302.3],["m","Vådrumsmembran",7.7,"m2",929.78],["m","Primer vådrum",2,"l",165.6],["m","Flisemørtel",2,"sæk",379.5],["m","Flisefuge",1,"sæk",126.5],["m","Bortskaffelse affald",1,"stk",1092.5]]},"anlaegsgartner":{"tekst":"Ny indkørsel i belægningssten på 60 m². Det gamle grus skal graves af, og der skal kantsten langs den ene side på 12 meter.","avance":15,"sum":[22837.5,19071.03,41908.53,10477.13,52385.66],"linjer":[["a","Grav det gamle grus af",9,"timer",4725],["a","Læg bundlag og ret af",7,"timer",3675],["a","Læg belægningssten",24,"timer",12600],["a","Sæt kantsten",3.5,"timer",1837.5],["m","Belægningssten",63,"m2",8694],["m","Kantsten",12,"stk",524.4],["m","Stabilgrus",9,"m3",4088.25],["m","Sand afretning",2.5,"m3",991.88],["m","Leje af minigraver",2,"dag",3680],["m","Bortskaffelse affald",1,"stk",1092.5]]},"kloakmester":{"tekst":"Ny brønd og 12 meter kloakrør i haven. Der skal graves op og lægges græs igen bagefter.","avance":15,"sum":[13000,7817.7,20817.7,5204.43,26022.13],"linjer":[["a","Grav op, læg rør og luk igen",12,"timer",7800],["a","Sæt brønd",6,"timer",3900],["a","Læg muld og så græs",2,"timer",1300],["m","Kloakrør PVC 110 mm",12,"m",621],["m","Brønd",1,"stk",1955],["m","Sand afretning",2,"m3",793.5],["m","Muldjord",2,"m3",678.5],["m","Græsfrø",1,"kg",89.7],["m","Leje af minigraver",2,"dag",3680]]},"koeletekniker":{"tekst":"Luft til luft-varmepumpe i stuen med udedel på gavlen. Der er 5 meter rør imellem.","avance":15,"sum":[3712.5,10637.5,14350,3587.5,17937.5],"linjer":[["a","Montér indedel, udedel og rør",4,"timer",2700],["a","Tilslut, start op og vis kunden, hvordan den bruges",1.5,"timer",1012.5],["m","Luft til luft-varmepumpe",1,"stk",9775],["m","Kølerør isoleret",5,"m",517.5],["m","Vægbeslag udedel",1,"stk",345]]}};
+  function eksFag() { return EKSEMPLER[svar.vist] ? svar.vist : "toemrer"; }
+  function eksempel() { return EKSEMPLER[svar.fag] ? EKSEMPLER[svar.fag].tekst : "Skift 2 udvendige døre på 90 x 210 cm, og mal karmene bagefter."; }
+  function hint() { $("opgave").placeholder = "fx " + eksempel(); }
+
+  function tegnFag() {
+    var vaert = $("fag");
+    FAG.filter(function (v) { return EKSEMPLER[v[0]]; }).concat([["", "Andet fag"]]).forEach(function (v) {
+      var k = lav("button", "valg", v[1]); k.type = "button"; k.dataset.fag = v[0];
       k.onclick = function () {
-        svar[felt] = v[0];
-        gem();
-        vaert.querySelectorAll(".valg").forEach(function (a) { a.setAttribute("aria-pressed", a === k ? "true" : "false"); });
-        ved();
+        tael("trykket");
+        if (!v[0]) { if (EKSEMPLER[svar.fag]) svar.fag = ""; return egen(); }
+        svar.vist = svar.fag = v[0]; gem(); tegnEksempel();
       };
       vaert.appendChild(k);
     });
+    FAG.forEach(function (v) { $("fagvalg").appendChild(new Option(v[1], v[0])); });
+    $("fagvalg").insertBefore(new Option("Vælg dit fag", ""), $("fagvalg").firstChild);
+    $("fagvalg").onchange = function () {
+      svar.fag = $("fagvalg").value; if (EKSEMPLER[svar.fag]) svar.vist = svar.fag;
+      gem(); hint(); tegnEksempel(); $("opgave-fejl").hidden = true;
+    };
   }
+  function tegnEksempel() {
+    var e = EKSEMPLER[eksFag()], ark = $("eks"), ind = lav("div", "ark-ind"), i = lav("div", "ialt");
+    $("fag").querySelectorAll(".valg").forEach(function (k) { k.setAttribute("aria-pressed", k.dataset.fag === eksFag() ? "true" : "false"); });
+    $("fagvalg").value = svar.fag || "";
+    $("sagt").textContent = "\u201d" + e.tekst + "\u201d";
+    ark.textContent = "";
+    ark.appendChild(lav("div", "skoen", "Eksempel. Priserne er et skøn."));
+    i.appendChild(lav("span", "", "Skøn, samlet pris med moms")); i.appendChild(lav("b", "", kr(e.sum[4]))); ark.appendChild(i);
+    [["a", "Arbejde"], ["m", "Materialer"]].forEach(function (g) {
+      ind.appendChild(lav("h3", "", g[1]));
+      e.linjer.forEach(function (l) {
+        if (l[0] !== g[0]) return;
+        var r = lav("div", "lin");
+        r.appendChild(lav("b", "", l[1])); r.appendChild(lav("output", "", kr(l[4])));
+        r.appendChild(lav("small", "", String(l[2]).replace(".", ",") + " " + enhed(l[3]))); ind.appendChild(r);
+      });
+    });
+    var s = lav("div", "sum");
+    [["Arbejde", 0], ["Materialer med " + e.avance + " % avance", 1], ["I alt uden moms", 2], ["Moms 25 %", 3]].forEach(function (x) {
+      s.appendChild(lav("span", "", x[0])); s.appendChild(lav("span", "", kr(e.sum[x[1]])));
+    });
+    ind.appendChild(s); ark.appendChild(ind);
+    hint();
+  }
+  function enhed(e) { return String(e || "stk").replace(/^m([23])$/, function (a, n) { return n === "2" ? "m²" : "m³"; }); }
+  function egen() { gem(); $("fagvalg").value = svar.fag || ""; hint(); vis(2, true); }
+  $("egen").onclick = function () { tael("trykket"); egen(); };
+  $("til-eks").onclick = function () { vis(1, true); };
 
-  var EKSEMPEL = {
-    toemrer: "Nyt terrassedæk på cirka 24 m² i trykimprægneret træ. Det gamle skal rives op og køres væk, og der skal laves en trappe med tre trin.",
-    maler: "Mal stue og gang, cirka 95 m² væg. Der er huller, der skal spartles, og loftet i stuen på 32 m² skal have to gange.",
-    elektriker: "Ladeboks til elbil på gavlen, cirka 18 meter fra tavlen, med ny gruppe. Og to udendørs stikkontakter ved terrassen.",
-    vvs: "Skift toilettet til et væghængt med indbygget cisterne, og sæt ny håndvask og nyt blandingsbatteri op på samme badeværelse.",
-    murer: "Nye gulvfliser på et badeværelse på 7 m². De gamle skal hugges op, og der skal laves ny vådrumsmembran.",
-    anlaegsgartner: "Ny indkørsel i belægningssten på 60 m². Det gamle grus skal graves af, og der skal kantsten langs den ene side.",
-    kloakmester: "Ny brønd og 12 meter kloakrør i haven. Der skal graves op og lægges græs igen bagefter.",
-    koeletekniker: "Luft til luft-varmepumpe i stuen med udedel på gavlen. Der er cirka 5 meter rør imellem."
+  // Eksemplet bliver til et rigtigt prøvetilbud paa platformen. Ingen ventetid,
+  // for der er ingen AI i det.
+  $("brug").onclick = function () {
+    if (arbejder) return;
+    var k = $("brug"); arbejder = true; k.disabled = true; k.textContent = "Åbner …"; $("brug-fejl").hidden = true;
+    tael("trykket");
+    kald("/api/proeve/tilbud/eksempel", { fag: eksFag(), video: svar.video }).then(function (d) {
+      svar.fag = svar.vist = eksFag();
+      svar.tilbud = d; svar.tilbud.eksempel = true; svar.set = false; gem();
+      tael("eksempel"); tael("set");
+      tegnTilbud(); vis(3, true); obs();
+    }).catch(function (f) {
+      $("brug-fejl").textContent = f.message && f.message !== "Failed to fetch" && f.message !== "Load failed" ? f.message : "Det gik ikke igennem. Tjek din forbindelse, og prøv igen.";
+      $("brug-fejl").hidden = false;
+    }).finally(function () { arbejder = false; k.disabled = false; k.textContent = "Ret i det her tilbud"; });
   };
-  function eksempel() { return EKSEMPEL[svar.fag] || "Skift 2 udvendige døre på 90 x 210 cm, og mal karmene bagefter."; }
-  function hint() { $("opgave").placeholder = "fx " + eksempel(); }
-
-  tegnValg($("fag"), FAG, "fag", function () { hint(); videre(); });
-  hint();
 
   var MAKS = 2, arbejder = false, retTid = 0, retNr = 0;
   function kald(sti, krop) {
@@ -366,17 +426,20 @@ textarea:focus-visible{outline:2px solid var(--birk);outline-offset:2px}
   $("lav").onclick = function () {
     if (arbejder) return;
     var t = $("opgave").value.trim();
+    if (!svar.fag) { opgaveFejl("Vælg dit fag, så regner vi med de rigtige timer og priser."); return $("fagvalg").focus(); }
     if (t.length < 15) return opgaveFejl("Skriv lidt mere om opgaven, fx hvad der skal laves, og hvor stort det er.");
     arbejder = true;
     $("skriv").hidden = true; $("vent").hidden = false; window.scrollTo(0, 0);
     if (window.maal) window.maal("proev_opgave_sendt", true);
-    kald("/api/proeve/tilbud", { fag: svar.fag || "", besked: t, hjemmeside: $("hjemmeside").value }).then(function (d) {
+    tael("sendt");
+    kald("/api/proeve/tilbud", { fag: svar.fag || "", besked: t, video: svar.video, hjemmeside: $("hjemmeside").value }).then(function (d) {
       svar.tilbud = d; svar.set = false; svar.brugt = (svar.brugt || 0) + 1; gem();
       if (window.maal) window.maal("proev_tilbud_vist", true);
+      tael("set");
       tegnTilbud(); vis(3, aktiv !== 3); obs();
     }).catch(function (f) {
       if (f.kode === "loft") { $("form-fejl").textContent = f.message; $("form-fejl").hidden = false; vis(4, true); }
-      else opgaveFejl(f.message && f.message !== "Failed to fetch" ? f.message : "Det gik ikke igennem. Tjek din forbindelse, og prøv igen. Din tekst er her endnu.");
+      else opgaveFejl(f.message && f.message !== "Failed to fetch" && f.message !== "Load failed" ? f.message : "Det gik ikke igennem. Tjek din forbindelse, og prøv igen. Din tekst er her endnu.");
     }).finally(function () { arbejder = false; $("skriv").hidden = false; $("vent").hidden = true; });
   };
 
@@ -419,7 +482,7 @@ textarea:focus-visible{outline:2px solid var(--birk);outline-offset:2px}
           u.appendChild(felt(x.timer, "Timer: " + x.tekst, function (n) { x.timer = n; })); u.appendChild(lav("span", "", "timer"));
         } else {
           u.appendChild(felt(x.antal, "Antal: " + x.tekst, function (n) { x.antal = n; }));
-          u.appendChild(lav("span", "", (x.enhed || "stk") + (x.slags === "materiale" ? ", indkøb " : " à ")));
+          u.appendChild(lav("span", "", enhed(x.enhed) + (x.slags === "materiale" ? ", indkøb " : " à ")));
           u.appendChild(felt(x.stkpris, "Pris: " + x.tekst, function (n) { x.stkpris = n; x.kilde = "sagt i samtalen"; }));
           u.appendChild(lav("span", "", /^(skønnet|anslået)/.test(x.kilde || "") ? "kr. (skøn)" : "kr."));
         }
@@ -435,6 +498,7 @@ textarea:focus-visible{outline:2px solid var(--birk);outline-offset:2px}
     var s = lav("div", "sum"); s.id = "sum"; ind.appendChild(s); ark.appendChild(ind);
     var i = lav("div", "ialt"); i.appendChild(lav("span", "", "Skøn, samlet pris med moms")); var b = lav("b"); b.id = "ialt"; i.appendChild(b); ark.appendChild(i);
     $("mere").hidden = (svar.brugt || 0) >= MAKS;
+    $("mere").textContent = t.eksempel ? "Prøv med din egen opgave" : "Prøv en opgave mere først";
     tal();
   }
   function tal() {
@@ -461,7 +525,7 @@ textarea:focus-visible{outline:2px solid var(--birk);outline-offset:2px}
   $("behold").onclick = function () {
     // En rettelse, der endnu ikke er sendt, skal med over paa kontoen.
     if (retTid) { clearTimeout(retTid); retTid = 0; sendRet(); }
-    retVenter.then(function () { if (window.maal) window.maal("proev_behold", true); vis(4, true); }, function () { $("ret-fejl").scrollIntoView({ block: "center" }); });
+    retVenter.then(function () { if (window.maal) window.maal("proev_behold", true); tael("behold", svar.tilbud.token); vis(4, true); }, function () { $("ret-fejl").scrollIntoView({ block: "center" }); });
   };
   $("mere").onclick = function () { svar.opgave = $("opgave").value = ""; gem(); vis(2, true); };
 
@@ -490,7 +554,7 @@ textarea:focus-visible{outline:2px solid var(--birk);outline-offset:2px}
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        firma: firma, navn: navn, telefon: telefon, email: email, fag: svar.fag || "",
+        firma: firma, navn: navn, telefon: telefon, email: email, fag: svar.fag || "", video: svar.video,
         timepris: svar.tilbud ? String(svar.tilbud.timepris) : "", tilbud: svar.tilbud ? svar.tilbud.token : "",
         accept: true, hjemmeside: $("hjemmeside").value,
       }),
@@ -550,14 +614,25 @@ textarea:focus-visible{outline:2px solid var(--birk);outline-offset:2px}
     });
   };
 
+  // Kun utm bliver staaende i adressen, saa besoegsmaalingen kan se videoen.
+  // Facebooks eget klik-id (fbclid) ryger ud.
+  function utm() {
+    var ud = new URLSearchParams();
+    new URLSearchParams(location.search).forEach(function (v, n) { if (n.indexOf("utm_") === 0) ud.append(n, v); });
+    return ud.toString() ? "?" + ud : "";
+  }
+
+  tegnFag(); tegnEksempel();
+
   // Start. Et genindlaest trin bevares, men ingen kan hoppe forbi formularen
   // og faa at vide, at der er sendt en mail, som aldrig blev sendt.
   var start = Number((location.hash || "#1").slice(1)) || 1;
   if (svar.sendt) { $("sendt-til").textContent = svar.sendt; start = SIDSTE; }
-  else if (start >= SIDSTE || (start >= 3 && !svar.tilbud) || (start > 1 && !svar.fag)) start = 1;
+  else if (start >= SIDSTE || (start >= 3 && !svar.tilbud)) start = 1;
   if (svar.tilbud) tegnTilbud();
-  history.replaceState({ trin: start }, "", start > 1 ? "#" + start : location.pathname);
+  history.replaceState({ trin: start }, "", location.pathname + utm() + (start > 1 ? "#" + start : ""));
   vis(start, false);
+  tael("aabnet");
   if (start === 3) obs();
 })();
 </script>
